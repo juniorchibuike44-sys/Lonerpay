@@ -179,3 +179,60 @@ body.lp-gold-dashboard :is(.lp-app-services,.lp-app-screen) a:focus-visible{outl
  body.lp-gold-dashboard .lp-bottom-nav{border-radius:19px 19px 0 0!important}
 }
 @media(prefers-reduced-motion:reduce){body.lp-gold-dashboard *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Consistent premium styling for the remaining service and account sheets. */
+body.lp-gold-dashboard :is(.lp-transfer-sheet,.lp-data-sheet,.lp-svc-sheet,.lp-edu-sheet,.lp-fw-sheet,.sheet){
+  color:var(--lp-ink)!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  border:1px solid var(--lp-line)!important;box-shadow:0 22px 65px rgba(7,59,53,.18)!important;
+}
+body.lp-gold-dashboard :is(.lp-transfer-head,.lp-data-head,.lp-svc-head){
+  background:linear-gradient(120deg,#073b35,#087b63)!important;color:#fff!important;border:0!important;
+}
+body.lp-gold-dashboard :is(.lp-transfer-head h2,.lp-data-title,.lp-svc-head h2){color:#fff!important;font-weight:800!important;letter-spacing:-.45px!important}
+body.lp-gold-dashboard :is(.lp-data-sub,.lp-svc-sub){color:#d8f4e7!important}
+body.lp-gold-dashboard :is(.lp-transfer-body,.lp-data-body,.lp-svc-body,.lp-edu-body){
+  background:#f4f8f6!important;color:var(--lp-ink)!important;
+}
+body.lp-gold-dashboard :is(.lp-transfer-card,.lp-review-card,.lp-edu-card,.lp-svc-card,.lp-data-checkout){
+  background:#fff!important;border:1px solid var(--lp-line)!important;border-radius:18px!important;
+  box-shadow:0 5px 18px rgba(9,57,47,.035)!important;
+}
+body.lp-gold-dashboard :is(.lp-transfer-body input,.lp-transfer-body select,.lp-data-sheet input,.lp-svc-input,.lp-edu-input){
+  width:100%;max-width:100%;box-sizing:border-box!important;min-height:48px!important;
+  border:1px solid #d8e7df!important;border-radius:13px!important;background:#fff!important;color:var(--lp-ink)!important;
+}
+body.lp-gold-dashboard :is(.lp-transfer-body input,.lp-transfer-body select,.lp-data-sheet input,.lp-svc-input,.lp-edu-input):focus{
+  outline:0!important;border-color:var(--lp-brand)!important;box-shadow:0 0 0 4px #087b6318!important;
+}
+body.lp-gold-dashboard :is(.lp-transfer-primary,.lp-data-sheet .lp-continue,.lp-svc-primary,.lp-edu-btn){
+  min-height:50px!important;border-radius:14px!important;background:linear-gradient(120deg,#0b8d70,#075b4b)!important;
+  color:#fff!important;border:1px solid #087b63!important;font-weight:800!important;
+  box-shadow:0 8px 18px rgba(8,123,99,.16)!important;
+}
+body.lp-gold-dashboard :is(.lp-transfer-body label,.lp-section-label,.lp-svc-label,.lp-card-title){color:#60736d!important;font-weight:700!important}
+body.lp-gold-dashboard :is(.lp-network,.lp-filter,.lp-plan,.lp-data-sheet .lp-network,.lp-data-sheet .lp-filter){
+  border:1px solid var(--lp-line)!important;border-radius:14px!important;background:#fff!important;color:var(--lp-ink)!important;
+}
+body.lp-gold-dashboard :is(.lp-network.active,.lp-filter.active,.lp-plan.selected){
+  background:#e6f6ed!important;border:1px solid #8ed1af!important;color:#075b4b!important;
+}
+body.lp-gold-dashboard .lp-plan{box-shadow:0 4px 14px rgba(9,57,47,.04)!important;padding:14px!important}
+body.lp-gold-dashboard .lp-plan-data{color:var(--lp-ink)!important;font-weight:800!important}
+body.lp-gold-dashboard .lp-plan-price{color:var(--lp-brand-dark)!important;font-weight:850!important}
+body.lp-gold-dashboard .lp-plan-validity{color:var(--lp-muted)!important}
+body.lp-gold-dashboard :is(.lp-data-title-row,.lp-transfer-head,.lp-svc-head){border-radius:20px 20px 0 0!important}
+body.lp-gold-dashboard :is(.lp-data-close,.lp-svc-close,.lp-head-btn){
+  border:1px solid #ffffff38!important;background:#ffffff18!important;color:#fff!important;border-radius:50%!important;
+}
+body.lp-gold-dashboard .lp-transfer-note,body.lp-gold-dashboard .lp-secure{
+  background:#e8f7ef!important;color:#42665a!important;border:1px solid #ccebdd!important;border-radius:12px!important;
+}
+body.lp-gold-dashboard :is(.lp-empty,.lp-data-sheet .lp-empty){color:var(--lp-muted)!important}
+body.lp-gold-dashboard :is(.lp-error,.lp-data-sheet .lp-error){color:#b54750!important}
+@media(max-width:480px){
+ body.lp-gold-dashboard :is(.lp-transfer-sheet,.lp-data-sheet,.lp-svc-sheet,.lp-edu-sheet,.lp-fw-sheet){
+  border-radius:23px 23px 0 0!important;max-height:92dvh!important;
+ }
+ body.lp-gold-dashboard :is(.lp-transfer-body,.lp-data-body,.lp-svc-body,.lp-edu-body){padding-left:16px!important;padding-right:16px!important}
+}
