@@ -6,7 +6,7 @@ globalThis.__lonerPayDataPlanCacheV2 = dataPlanCache;
 // Keep recently confirmed plan families visible during a temporary Pairgate
 // refresh/rate-limit failure. These saved plans are display-only: secure-pay
 // rechecks the selected plan and current price before any wallet debit.
-const SAVED_FAMILY_FALLBACK_MS = 24 * 60 * 60_000;
+const SAVED_FAMILY_FALLBACK_MS = 72 * 60 * 60_000;
 const cacheGet = (key, maxAge) => {
   const item = dataPlanCache.get(key);
   return item && Date.now() - item.savedAt < maxAge ? item.value : null;
