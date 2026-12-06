@@ -304,3 +304,75 @@ body.lp-gold-dashboard #historyClose{
  body.lp-gold-dashboard .container>.balance{padding:23px 19px 20px!important;border-radius:24px!important}
  body.lp-gold-dashboard .history-row{padding:13px 12px!important;border-radius:15px!important}
 }
+
+
+/* December 2026 dashboard refresh: wallet + transaction surfaces only. */
+body.lp-gold-dashboard .container>.balance{
+  background:linear-gradient(132deg,#171b45 0%,#293b83 54%,#4967c8 100%)!important;
+  border:1px solid rgba(210,220,255,.22)!important;
+  border-radius:26px!important;
+  box-shadow:0 18px 42px rgba(31,48,112,.24)!important;
+  min-height:184px!important;
+}
+body.lp-gold-dashboard .container>.balance:after{
+  border-color:rgba(224,231,255,.17)!important;
+  box-shadow:0 0 0 22px rgba(224,231,255,.045),0 0 0 48px rgba(224,231,255,.028)!important;
+}
+body.lp-gold-dashboard .container>.balance:before{
+  color:#cbd5ff!important;
+}
+body.lp-gold-dashboard .container>.balance small{color:#e0e7ff!important}
+body.lp-gold-dashboard .container>.balance h2{
+  color:#fff!important;text-shadow:0 2px 18px rgba(8,15,55,.18)!important;
+}
+body.lp-gold-dashboard .container>.balance .lp-virtual-account-hint{color:#dce4ff!important}
+body.lp-gold-dashboard .container>.balance button[onclick*="openFundWallet"]{
+  background:#e1e8ff!important;color:#202d70!important;border-color:#cbd6ff!important;
+}
+body.lp-gold-dashboard .transactions{
+  background:#fff!important;border:1px solid #e8ebf5!important;border-radius:21px!important;
+  padding:18px!important;margin-top:20px!important;
+  box-shadow:0 9px 25px rgba(30,43,92,.055)!important;
+}
+body.lp-gold-dashboard .transactions h2{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  padding:0 0 14px!important;margin:0!important;border-bottom:1px solid #edf0f7!important;
+  color:#20294e!important;font-size:17px!important;font-weight:800!important;
+}
+body.lp-gold-dashboard .transactions h2 button{
+  background:#eef1ff!important;color:#344aab!important;border:1px solid #e0e5ff!important;
+  border-radius:999px!important;padding:8px 12px!important;font-size:11px!important;
+}
+body.lp-gold-dashboard .transactions .transaction{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  padding:14px 2px!important;margin:0!important;border-bottom:1px solid #f0f2f8!important;
+  color:#68718b!important;font-size:12px!important;line-height:1.5!important;
+}
+body.lp-gold-dashboard .transactions .transaction:last-child{border-bottom:0!important}
+body.lp-gold-dashboard .transactions .transaction strong{color:#20294e!important;font-weight:750!important}
+body.lp-gold-dashboard .transactions .transaction .receipt-button{
+  background:#eef1ff!important;color:#344aab!important;border:1px solid #dfe5ff!important;
+  border-radius:10px!important;
+}
+body.lp-gold-dashboard #transactionHistoryOverlay,
+body.lp-gold-dashboard #historyOverlay,
+body.lp-gold-dashboard .transaction-history-overlay{
+  background:#f5f6fc!important;color:#20294e!important;
+}
+body.lp-gold-dashboard #transactionHistoryOverlay h2,
+body.lp-gold-dashboard #historyOverlay h2,
+body.lp-gold-dashboard .transaction-history-overlay h2{color:#20294e!important}
+body.lp-gold-dashboard .history-row{
+  background:#fff!important;border:1px solid #e7eaf5!important;border-radius:17px!important;
+  box-shadow:0 6px 18px rgba(34,48,104,.055)!important;
+}
+body.lp-gold-dashboard .history-row :is(strong,b){color:#20294e!important}
+body.lp-gold-dashboard .history-row .history-status,
+body.lp-gold-dashboard .history-row [data-status]{
+  background:#e9f7ef!important;color:#087b63!important;
+}
+body.lp-gold-dashboard #historyClose{background:#eef1ff!important;color:#344aab!important;border-color:#dfe5ff!important}
+@media(max-width:480px){
+  body.lp-gold-dashboard .container>.balance{border-radius:23px!important;min-height:174px!important}
+  body.lp-gold-dashboard .transactions{padding:15px!important;border-radius:18px!important}
+}
