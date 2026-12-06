@@ -236,3 +236,71 @@ body.lp-gold-dashboard :is(.lp-error,.lp-data-sheet .lp-error){color:#b54750!imp
  }
  body.lp-gold-dashboard :is(.lp-transfer-body,.lp-data-body,.lp-svc-body,.lp-edu-body){padding-left:16px!important;padding-right:16px!important}
 }
+
+
+/* Modern wallet balance card + transaction history refresh (visual layer only). */
+body.lp-gold-dashboard .container>.balance{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:linear-gradient(135deg,#062f2c 0%,#075b4b 54%,#0b8d70 100%)!important;
+  border:1px solid rgba(185,240,214,.22)!important;border-radius:28px!important;
+  padding:26px 24px 23px!important;min-height:178px!important;
+  box-shadow:0 20px 44px rgba(7,59,53,.22)!important;
+}
+body.lp-gold-dashboard .container>.balance:after{
+  content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-76px;top:-112px;
+  border:1px solid rgba(255,255,255,.13);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025);
+}
+body.lp-gold-dashboard .container>.balance small{
+  display:block!important;color:#c9f3df!important;font-size:12px!important;
+  font-weight:750!important;letter-spacing:.45px!important;text-transform:uppercase!important;
+}
+body.lp-gold-dashboard .container>.balance h2{
+  color:#fff!important;font-size:clamp(34px,8vw,43px)!important;
+  line-height:1.12!important;font-weight:850!important;letter-spacing:-1.4px!important;
+  margin:12px 0 0!important;font-variant-numeric:tabular-nums!important;
+}
+body.lp-gold-dashboard .container>.balance .lp-virtual-account-hint{
+  color:#d8f4e7!important;font-size:12px!important;max-width:290px!important;
+}
+body.lp-gold-dashboard .container>.balance button{
+  min-height:46px!important;border-radius:14px!important;font-weight:800!important;
+  box-shadow:0 6px 16px rgba(0,0,0,.12)!important;
+}
+body.lp-gold-dashboard .container>.balance button[onclick*="openFundWallet"]{
+  background:#d8f5e7!important;color:#064b3d!important;border:1px solid #b9f0d6!important;
+}
+body.lp-gold-dashboard #transactionHistoryOverlay,
+body.lp-gold-dashboard #historyOverlay,
+body.lp-gold-dashboard .transaction-history-overlay{
+  background:#f3f7f5!important;color:#102b29!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+body.lp-gold-dashboard #transactionHistoryOverlay h2,
+body.lp-gold-dashboard #historyOverlay h2,
+body.lp-gold-dashboard .transaction-history-overlay h2{
+  color:#102b29!important;font-size:24px!important;font-weight:850!important;letter-spacing:-.7px!important;
+}
+body.lp-gold-dashboard .history-row{
+  display:flex!important;align-items:center!important;gap:13px!important;
+  width:100%!important;box-sizing:border-box!important;text-align:left!important;
+  padding:15px 14px!important;margin:0 0 10px!important;border-radius:17px!important;
+  border:1px solid #e1ebe6!important;background:#fff!important;
+  box-shadow:0 5px 16px rgba(7,59,53,.045)!important;color:#102b29!important;
+  transition:transform .16s ease,box-shadow .16s ease!important;
+}
+body.lp-gold-dashboard .history-row:active{transform:scale(.99)!important}
+body.lp-gold-dashboard .history-row :is(strong,b){color:#102b29}
+body.lp-gold-dashboard .history-row .history-status,
+body.lp-gold-dashboard .history-row [data-status]{
+  display:inline-flex!important;align-items:center!important;border-radius:999px!important;
+  padding:4px 8px!important;background:#e7f6ed!important;color:#087b63!important;
+  font-size:10px!important;font-weight:800!important;
+}
+body.lp-gold-dashboard #historyClose{
+  background:#e6f2ec!important;color:#075b4b!important;border:1px solid #d4e8dd!important;
+}
+@media(max-width:480px){
+ body.lp-gold-dashboard .container>.balance{padding:23px 19px 20px!important;border-radius:24px!important}
+ body.lp-gold-dashboard .history-row{padding:13px 12px!important;border-radius:15px!important}
+}
