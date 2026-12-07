@@ -221,8 +221,26 @@ window.waitForSecurePayment = function (requestId) {
     const deadline = Date.now() + 30000;
     do {
       if (localStorage.getItem("lonerpay_access_token") !== token) return { status: "pending", resolved: false };
-      const saved = window.getSecureTransactionHistory?.()?.find(t => t.request_id === requestId);
-      if (saved && ["successful", "refunded", "failed"].includes(String(saved.status).toLowerCase())) return { status: String(saved.status).toLowerCase(), resolved: true };
+      // Read the authoritative server record first. The in-memory history can
+      // be stale immediately after checkout, which previously left a purchase
+      // on "Awaiting Confirmation" even after the provider webhook had settled it.
+      try {
+        const historyResponse = await fetch("/api/transactions", {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store",
+          signal: AbortSignal.timeout(7000)
+        });
+        if (historyResponse.ok) {
+          const historyData = await historyResponse.json();
+          const saved = (Array.isArray(historyData.transactions) ? historyData.transactions : [])
+            .find(t => String(t.request_id || "") === String(requestId));
+          if (saved && ["successful", "refunded", "failed"].includes(String(saved.status).toLowerCase())) {
+            Promise.resolve(window.refreshSecureTransactions?.()).catch(() => {});
+            Promise.resolve(window.refreshSecureWallet?.()).catch(() => {});
+            return { status: String(saved.status).toLowerCase(), resolved: true };
+          }
+        }
+      } catch (_) { /* Continue with provider reconciliation if history is temporarily unavailable. */ }
       try {
         const r = await fetch("/api/vtpass-requery", {
           method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
